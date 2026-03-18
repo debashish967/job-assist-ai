@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1>Admin Dashboard</h1>
+        </div>
+        <div class="nav-right">
+            <a href="/" class="admin-link">Back to App</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="authSection" class="result-section">
+            <h2>Admin Login</h2>
+            <p>Please enter the ADMIN_KEY from your environment variables.</p>
+            <input type="password" id="adminKeyInput" placeholder="Admin Key" style="padding: 0.5rem; width: 100%; margin: 1rem 0;">
+            <button id="btnAdminLogin" class="btn-primary">Access Analytics</button>
+        </div>
+
+        <div id="statsSection" class="result-section hidden">
+            <h2>Platform Analytics</h2>
+            <div class="pricing-cards" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p class="price" id="statUsers">0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Usage</h3>
+                    <p class="price" id="statUsage">0</p>
+                </div>
+            </div>
+            <div class="pricing-cards" style="margin-top: 1rem;">
+                <div class="card">
+                    <h3>Resumes Generated</h3>
+                    <p class="price" id="statResumes">0</p>
+                </div>
+                <div class="card">
+                    <h3>Downloads</h3>
+                    <p class="price" id="statDownloads">0</p>
+                </div>
+                <div class="card">
+                    <h3>Interviews Prep</h3>
+                    <p class="price" id="statInterviews">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="usersSection" class="result-section hidden" style="margin-top: 1.5rem;">
+            <h2>User Management</h2>
+            <div style="overflow-x: auto; margin-top: 1rem;">
+                <table id="usersTable" style="width: 100%; text-align: left; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <th style="padding: 0.5rem;">Email</th>
+                            <th style="padding: 0.5rem;">Plan</th>
+                            <th style="padding: 0.5rem;">Usage</th>
+                            <th style="padding: 0.5rem;">Status</th>
+                            <th style="padding: 0.5rem;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

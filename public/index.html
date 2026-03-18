@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1>AI Job Assistant</h1>
+        </div>
+        <div class="nav-right">
+            <span id="visitorCount">Visitors: Loading...</span>
+            <button id="themeToggle" class="btn-secondary">Dark Mode</button>
+            <button id="authBtn" class="btn-primary">Login / Sign Up</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" id="closeAuth">&times;</span>
+                <h2 id="authTitle">Login</h2>
+                <form id="authForm">
+                    <input type="email" id="emailInput" placeholder="Email" required>
+                    <input type="password" id="passwordInput" placeholder="Password" required>
+                    <button type="submit" class="btn-primary" id="authSubmitBtn">Login</button>
+                </form>
+                <p class="toggle-text"><a href="#" id="toggleAuthMode">Need an account? Sign up</a></p>
+            </div>
+        </div>
+
+        <!-- Pricing Modal -->
+        <div id="pricingModal" class="modal hidden">
+            <div class="modal-content pricing-content">
+                <span class="close-btn" id="closePricing">&times;</span>
+                <h2>Upgrade to Pro</h2>
+                <p>You have reached your free usage limit. Upgrade to continue.</p>
+                
+                <div class="pricing-sections">
+                    <div class="pricing-section">
+                        <h3 class="section-title">🇮🇳 INDIA PLANS</h3>
+                        <div class="pricing-cards">
+                            <div class="card">
+                                <h3>Plus Plan</h3>
+                                <p class="price">₹149/month</p>
+                                <ul class="features">
+                                    <li>Resume Optimization only</li>
+                                </ul>
+                                <button class="btn-secondary pay-inr" data-plan="plus">Pay in INR</button>
+                            </div>
+                            <div class="card">
+                                <h3>Pro Plan</h3>
+                                <p class="price">₹249/month</p>
+                                <ul class="features">
+                                    <li>Resume Optimization</li>
+                                    <li>Interview Q&A</li>
+                                </ul>
+                                <button class="btn-primary pay-inr" data-plan="pro">Pay in INR</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pricing-separator"></div>
+
+                    <div class="pricing-section">
+                        <h3 class="section-title">🌍 GLOBAL PLANS</h3>
+                        <div class="pricing-cards">
+                            <div class="card">
+                                <h3>Plus Plan</h3>
+                                <p class="price">$9/month</p>
+                                <ul class="features">
+                                    <li>Resume Optimization only</li>
+                                </ul>
+                                <button class="btn-secondary pay-usd" data-plan="plus">Pay in USD</button>
+                            </div>
+                            <div class="card">
+                                <h3>Pro Plan</h3>
+                                <p class="price">$19/month</p>
+                                <ul class="features">
+                                    <li>Resume Optimization</li>
+                                    <li>Interview Q&A</li>
+                                </ul>
+                                <button class="btn-primary pay-usd" data-plan="pro">Pay in USD</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toastContainer" class="toast hidden">
+            <span id="toastMsg">Message</span>
+            <button id="closeToast" class="btn-icon">&times;</button>
+        </div>
+
+        <!-- User Dashboard Panel -->
+        <section class="user-panel" id="userPanel">
+            <div class="user-panel-content">
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="stat-title">Total Uses:</span>
+                        <span class="stat-num" id="userDashUses">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-title">Downloads:</span>
+                        <span class="stat-num" id="userDashDownloads">0</span>
+                    </div>
+                </div>
+                <button id="btnClearCache" class="btn-secondary btn-sm">Clear Cache</button>
+            </div>
+        </section>
+
+        <section class="input-section">
+            <div class="file-upload">
+                <label for="resumeUpload" class="upload-label">
+                    <span>📄 Upload Resume (PDF/DOCX)</span>
+                    <input type="file" id="resumeUpload" accept=".pdf, .docx">
+                </label>
+                <span id="fileName" class="file-name">No file selected</span>
+            </div>
+
+            <div class="text-input">
+                <textarea id="jdInput" placeholder="Paste the Job Description here..."></textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button id="btnOptimize" class="btn-green">ATS Resume</button>
+                <button id="btnCoverLetter" class="btn-blue">ATS CoverLetter</button>
+                <button id="btnInterview" class="btn-secondary">Prepare Interview</button>
+            </div>
+
+            <div class="status-container hidden" id="statusContainer">
+                <div class="spinner"></div>
+                <span id="loadingText">Analyzing...</span>
+            </div>
+        </section>
+
+        <section class="result-section hidden" id="resultSection">
+            <div class="result-header">
+                <h3>Result</h3>
+                <div class="result-actions">
+                    <button id="btnCopy" class="btn-icon">📋 Copy</button>
+                    <button id="btnDownloadDocx" class="btn-icon">💾 Download (.docx)</button>
+                </div>
+            </div>
+            <div class="result-content">
+                <!-- Adding an ID so we can properly fill plain text or pre-formatted html -->
+                <div id="download-content">
+                    <pre id="outputContent" class="output-text">Your result will simply appear here.</pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Need help? Contact us | Debashish Borah (Founder) | WhatsApp: +91 7002825091</p>
+        <p><a href="/admin.html" class="admin-link">Admin Dashboard</a></p>
+    </footer>
+
+    <!-- html2pdf Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
